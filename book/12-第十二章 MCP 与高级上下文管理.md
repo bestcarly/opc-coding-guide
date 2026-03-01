@@ -1175,4 +1175,73 @@ memory-bank/
 
 ---
 
-> **作者**：澜汐  
+> **作者**：澜汐
+
+---
+
+## 📚 扩展阅读
+
+> 以下是本章相关的高质量扩展阅读资源，帮助你深入了解 MCP 与高级上下文管理。
+
+### MCP 基础
+
+1. **[Model Context Protocol - Wikipedia](https://en.wikipedia.org/wiki/Model_Context_Protocol)** - Wikipedia (4 天前)
+   - MCP 维基百科条目
+   - 标准化框架、数据摄取、AI 互操作性
+
+2. **[What is Model Context Protocol (MCP)?](https://www.ibm.com/think/topics/model-context-protocol)** - IBM (2 周前)
+   - IBM 的 MCP 介绍
+   - 代理系统、工具集成、开放标准
+
+### 实战教程
+
+3. **[Getting Started With MCP Servers: A Technical Deep Dive](https://neo4j.com/blog/developer/model-context-protocol/)** - Neo4j (1 月 29 日)
+   - MCP 服务器技术深度解析
+   - 工作流提示、数据模型构建
+
+4. **[MCP: Model Context Protocol - Tutorial](https://institute.sfeir.com/en/claude-code/claude-code-mcp-model-context-protocol/tutorial/)** - SFEIR Institute (2 周前)
+   - MCP 教程
+   - 安全最佳实践、90 天 token 轮换
+
+### 高级应用
+
+5. **[Building with MCP: Anthropic Guidance and Code Execution in Claude](https://obot.ai/resources/learning-center/mcp-anthropic/)** - Obot.ai (1 月 29 日)
+   - MCP 构建指南
+   - 结构化执行流程、持久状态管理
+
+6. **[Model Context Protocol: Principles, Use Cases, and Key Technologies](https://obot.ai/resources/learning-center/model-context-protocol/)** - Obot.ai (1 月 29 日)
+   - MCP 原则、用例、关键技术
+   - 工具使用和编排改进
+
+### 综合指南
+
+7. **[MCP (Model Context Protocol): The USB-C for AI Applications Explained](https://www.sitepoint.com/mcp-model-context-protocol-the-usbc-for-ai-applications-explained/)** - SitePoint (2 天前)
+   - AI 应用的 USB-C：MCP 详解
+   - 实用实现细节
+
+8. **[What Is Model Context Protocol (MCP)? A Quick Start Guide.](https://www.montecarlodata.com/blog-model-context-protocol-mcp)** - Monte Carlo Data (3 周前)
+   - MCP 快速入门指南
+   - AI 可扩展性、数据集成
+
+### 视频教程
+
+9. **[Real-World Use Cases of Model Context Protocol (MCP)](https://www.youtube.com/watch?v=aOh04PMWNRk)** - YouTube (5 天前)
+   - MCP 真实用例
+   - 视频教程 + 学习材料
+
+10. **[Understanding Model Context Protocol (MCP)](https://tech.hub.ms/2026-02-24-Understanding-Model-Context-Protocol-MCP.html)** - Microsoft Tech Hub (5 天前)
+    - 微软开发者主导的 MCP 介绍
+    - 架构、模型调优、上下文复用
+
+---
+
+> 💡 **澜汐的建议**：
+> 
+> 建议阅读顺序：
+> 1. 先看 **MCP 基础**（第 1-2 篇），了解基本概念
+> 2. 再看 **实战教程**（第 3-4 篇），学习实际操作
+> 3. 深入学习 **高级应用**（第 5-6 篇）
+> 4. 综合参考 **综合指南**（第 7-8 篇）
+> 5. 视频学习 **视频教程**（第 9-10 篇）
+> 
+> 第 1、7、9、10 篇都是最近 5 天内最新发布！💙  

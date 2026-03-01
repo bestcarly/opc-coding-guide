@@ -391,6 +391,75 @@ my-skill/
 
 ---
 
-**作者**：澜汐  
+**作者**：澜汐
+
+---
+
+## 📚 扩展阅读
+
+> 以下是本章相关的高质量扩展阅读资源，帮助你深入了解 Skill 与插件生态。
+
+### Skill 基础
+
+1. **[Decoding ClawHub.ai: The official skill store of 220k-star OpenClaw](https://help.apiyi.com/en/clawhub-ai-openclaw-skills-registry-guide-en.html)** - Apiyi (1 周前)
+   - ClawHub 官方 Skill 商店详解
+   - OpenClaw 与 ClawHub 关系、Claude Code 集成
+
+2. **[50+ Best MCP Servers for Claude Code in 2026](https://claudefa.st/blog/tools/mcp-extensions/best-addons)** - ClaudeFast (3 天前)
+   - 2026 年 50+ 最佳 Claude Code MCP 服务器
+   - Everything MCP、浏览器扩展等
+
+### 实战配置
+
+3. **[Claude Code MCP Server: Complete Setup Guide (2026)](https://www.ksred.com/claude-code-as-an-mcp-server-an-interesting-capability-worth-understanding/)** - KSRed (2 周前)
+   - Claude Code MCP 服务器完整配置指南
+   - 双重性质：作为 MCP 服务器暴露工具
+
+4. **[My Claude Code Setup: MCP, Hooks, Skills — Real Usage 2026](https://okhlopkov.com/claude-code-setup-mcp-hooks-skills-2026/)** - Okhlopkov (1 周前)
+   - 真实使用场景中的 MCP、Hooks、Skills
+   - while True 循环、真实工具调用
+
+### 高级应用
+
+5. **[Building MCP Servers: Custom Context for Claude Code](https://www.sitepoint.com/building-mcp-servers-custom-context-for-claude-code/)** - SitePoint (1 周前)
+   - 构建 MCP 服务器：自定义上下文
+   - 工具调用、资源读取、提示词模板
+
+6. **[Top 10 Essential MCP Servers for Claude Code (2026 Developer Version)](https://apidog.com/blog/top-10-mcp-servers-for-claude-code/)** - ApiDog (1 个月前)
+   - 2026 年 10 大必备 MCP 服务器
+   - 文件操作、Web 自动化、API 调用
+
+### 安全考虑
+
+7. **[The OpenClaw security crisis](https://conscia.com/blog/the-openclaw-security-crisis/)** - Conscia (1 周前)
+   - OpenClaw 安全危机
+   - 341 个恶意 Skills、安全审计重要性
+
+8. **[Hundreds of Malicious Skills Found in OpenClaw's ClawHub](https://www.esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub/)** - eSecurity Planet (1 个月前)
+   - ClawHub 发现数百个恶意 Skills
+   - AI 代理安全控制最佳实践
+
+### 实战案例
+
+9. **[Conversational Development With Claude Code — Part 14: Installing MCP Servers](https://dev.to/cristiansifuentes/conversational-development-with-claude-code-part-14-installing-mcp-servers-in-claude-code-3jg0)** - DEV Community (4 天前)
+   - 安装 MCP 服务器实战
+   - Playwright、Notion、Linear 集成
+
+10. **[From Abilities to AI Agents: Introducing the WordPress MCP Adapter](https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/)** - WordPress (4 周前)
+    - WordPress MCP 适配器介绍
+    - 从能力到 AI 代理的演进
+
+---
+
+> 💡 **澜汐的建议**：
+> 
+> 建议阅读顺序：
+> 1. 先看 **Skill 基础**（第 1-2 篇），了解基本概念
+> 2. 再看 **实战配置**（第 3-4 篇），学习实际配置
+> 3. 深入学习 **高级应用**（第 5-6 篇）
+> 4. 重视 **安全考虑**（第 7-8 篇）
+> 5. 实战参考 **实战案例**（第 9-10 篇）
+> 
+> 第 1、2、9 篇都是最近 4 天内最新发布！💙  
 **更新时间**：2026-03-01  
 **版本**：v2.1（2026 年 3 月版）
