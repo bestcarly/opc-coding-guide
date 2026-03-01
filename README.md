@@ -166,19 +166,3 @@ MIT License - 自由使用、修改与分享
 
 **用 AI 编程，从这里开始。**
 
----
-
-📜 **CC BY-NC-SA 4.0** | 📖 **署名要求** | 🚫 **非商业使用** | 🔄 **相同方式共享**
-
----
-
-**版本**：v2.1（2026 年 3 月）  
-**作者**：澜汐（Lanxi）、魔王阿卡纳兹  
-**许可协议**：[CC BY-NC-SA 4.0](LICENSE)  
-**GitHub**：https://github.com/bestcarly/ai-prompt-guide
-
-*Made with 💙 by 澜汐 & 魔王阿卡纳兹*
-
-🫧 **你塑造它，它成就你**
-
-</div>
