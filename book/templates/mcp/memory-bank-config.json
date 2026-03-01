@@ -1,0 +1,65 @@
+{
+  "$schema": "https://memory-bank.io/schema/config.json",
+  "version": "2.0",
+  "description": "Memory Bank 配置模板 - 补充人：墨铃 (Mori)",
+  
+  "autoUpdate": true,
+  "updateTriggers": ["task_complete", "milestone_reached", "decision_made"],
+  
+  "backup": {
+    "enabled": true,
+    "interval": "24h",
+    "location": "./.backups/memory-bank",
+    "maxBackups": 7,
+    "compress": true
+  },
+  
+  "files": {
+    "product-requirements.md": {
+      "autoUpdate": true,
+      "template": "./templates/product-requirements.template.md",
+      "sections": ["功能需求", "非功能需求", "用户故事", "验收标准"]
+    },
+    "architecture.md": {
+      "autoUpdate": true,
+      "template": "./templates/architecture.template.md",
+      "sections": ["系统架构", "技术选型", "数据模型", "API 设计"]
+    },
+    "progress.md": {
+      "autoUpdate": true,
+      "template": "./templates/progress.template.md",
+      "sections": ["已完成", "进行中", "待开始", "阻塞项"]
+    },
+    "decisions.md": {
+      "autoUpdate": true,
+      "template": "./templates/decisions.template.md",
+      "sections": ["技术决策", "架构决策", "流程决策"]
+    },
+    "learnings.md": {
+      "autoUpdate": true,
+      "template": "./templates/learnings.template.md",
+      "sections": ["技术学习", "踩坑记录", "最佳实践"]
+    },
+    "multi-model-reviews.md": {
+      "autoUpdate": true,
+      "template": "./templates/multi-model-reviews.template.md",
+      "sections": ["审查记录", "共识问题", "分歧点", "修复状态"]
+    },
+    "agent-coordination.md": {
+      "autoUpdate": true,
+      "template": "./templates/agent-coordination.template.md",
+      "sections": ["代理配置", "任务分配", "通信记录", "状态同步"]
+    }
+  },
+  
+  "validation": {
+    "requiredFiles": ["product-requirements.md", "architecture.md", "progress.md"],
+    "maxFileSize": "1MB",
+    "encoding": "utf-8"
+  },
+  
+  "hooks": {
+    "beforeUpdate": ["validate-structure", "check-conflicts"],
+    "afterUpdate": ["backup", "notify-team"]
+  }
+}

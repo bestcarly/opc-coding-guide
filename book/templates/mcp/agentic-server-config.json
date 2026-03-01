@@ -1,0 +1,77 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/agentic-config.json",
+  "version": "2025-11",
+  "description": "Agentic MCP 服务器配置 - 补充人：墨铃 (Mori)",
+  
+  "maxSubAgents": 5,
+  "timeout": 3600,
+  "defaultModel": "claude-opus-4-5",
+  
+  "models": {
+    "architecture": {
+      "model": "claude-opus-4-5",
+      "temperature": 0.3,
+      "maxTokens": 8000,
+      "description": "架构设计和高层规划"
+    },
+    "implementation": {
+      "model": "gpt-5.3-codex",
+      "temperature": 0.2,
+      "maxTokens": 16000,
+      "description": "代码实现和功能开发"
+    },
+    "testing": {
+      "model": "gpt-5.3-codex",
+      "temperature": 0.1,
+      "maxTokens": 8000,
+      "description": "测试用例生成和执行"
+    },
+    "review": {
+      "model": "claude-opus-4-5",
+      "temperature": 0.2,
+      "maxTokens": 8000,
+      "description": "代码审查和质量分析"
+    },
+    "security": {
+      "model": "claude-code-security",
+      "temperature": 0.1,
+      "maxTokens": 8000,
+      "description": "安全扫描和漏洞检测"
+    },
+    "documentation": {
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.5,
+      "maxTokens": 8000,
+      "description": "文档生成和说明"
+    }
+  },
+  
+  "coordination": {
+    "confirmAtEachStage": true,
+    "shareContext": true,
+    "logToMemoryBank": true,
+    "maxConcurrentAgents": 3,
+    "taskQueueSize": 100
+  },
+  
+  "communication": {
+    "protocol": "mcp-v2025-11",
+    "streaming": true,
+    "logging": true,
+    "logLevel": "info",
+    "heartbeatInterval": 30000
+  },
+  
+  "errorHandling": {
+    "retryAttempts": 3,
+    "retryDelay": 1000,
+    "fallbackModel": "claude-sonnet-4-5",
+    "timeoutAction": "notify"
+  },
+  
+  "resourceLimits": {
+    "maxMemoryPerAgent": "512MB",
+    "maxCpuPerAgent": "50%",
+    "maxDiskUsage": "1GB"
+  }
+}

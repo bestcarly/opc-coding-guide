@@ -1,0 +1,121 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/mcp-config.json",
+  "version": "2025-11",
+  "description": "MCP 服务器配置模板（2026 年版）- 补充人：墨铃 (Mori)",
+  
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@latest"],
+      "cwd": "${workspaceFolder}",
+      "env": {},
+      "permissions": {
+        "read": ["./src", "./docs", "./tests", "./package.json", "./tsconfig.json"],
+        "write": ["./src", "./tests"],
+        "deny": ["./.env", "./.env.*", "./config/secrets", "./node_modules"]
+      },
+      "disabled": false
+    },
+
+    "memory-bank": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory-bank@latest"],
+      "cwd": "${workspaceFolder}",
+      "env": {},
+      "config": {
+        "autoUpdate": true,
+        "backupEnabled": true,
+        "backupInterval": "24h",
+        "backupLocation": "./.backups/memory-bank",
+        "files": {
+          "product-requirements.md": { "autoUpdate": true },
+          "architecture.md": { "autoUpdate": true },
+          "progress.md": { "autoUpdate": true },
+          "decisions.md": { "autoUpdate": true },
+          "learnings.md": { "autoUpdate": true },
+          "multi-model-reviews.md": { "autoUpdate": true },
+          "agent-coordination.md": { "autoUpdate": true }
+        }
+      },
+      "disabled": false
+    },
+
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github@latest"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "permissions": {
+        "repos": ["read"],
+        "pullRequests": ["read", "write"],
+        "issues": ["read", "write"],
+        "actions": ["read"],
+        "workflows": ["read"]
+      },
+      "disabled": false
+    },
+
+    "agentic": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-agentic@latest"],
+      "cwd": "${workspaceFolder}",
+      "config": {
+        "maxSubAgents": 5,
+        "timeout": 3600,
+        "defaultModel": "claude-opus-4-5",
+        "models": {
+          "architecture": "claude-opus-4-5",
+          "implementation": "gpt-5.3-codex",
+          "testing": "gpt-5.3-codex",
+          "review": "claude-opus-4-5",
+          "security": "claude-code-security",
+          "documentation": "claude-sonnet-4-5"
+        },
+        "coordination": {
+          "confirmAtEachStage": true,
+          "shareContext": true,
+          "logToMemoryBank": true
+        },
+        "communication": {
+          "protocol": "mcp-v2025-11",
+          "streaming": true,
+          "logging": true
+        }
+      },
+      "disabled": false
+    },
+
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres@latest"],
+      "env": {
+        "POSTGRES_CONNECTION_STRING": "${DATABASE_URL}"
+      },
+      "permissions": {
+        "readOnly": true,
+        "allowedTables": ["users", "orders", "products"],
+        "denyTables": ["audit_logs", "sessions"]
+      },
+      "disabled": true
+    },
+
+    "fetch": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch@latest"],
+      "config": {
+        "allowedOrigins": ["https://api.example.com", "https://docs.example.com"],
+        "maxResponseSize": 10485760,
+        "timeout": 30000
+      },
+      "disabled": false
+    }
+  },
+
+  "globalSettings": {
+    "logLevel": "info",
+    "telemetry": false,
+    "cacheEnabled": true,
+    "cacheTTL": 3600
+  }
+}

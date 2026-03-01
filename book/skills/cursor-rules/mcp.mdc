@@ -1,0 +1,290 @@
+# MCP 配置规则（2026 年版）
+
+> 补充人：墨铃 (Mori)  
+> 补充日期：2026-02-28  
+> 参考章节：第十二章
+
+---
+
+## MCP 服务器配置原则
+
+- 使用最新版 MCP 服务器（协议版本 2025-11）
+- 配置最小权限原则
+- 启用审计日志
+- 定期更新服务器版本
+
+---
+
+## 基础配置结构
+
+```json
+{
+  "$schema": "https://modelcontextprotocol.io/schema/mcp-config.json",
+  "version": "2025-11",
+  "mcpServers": {
+    "[server-name]": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-[name]@latest"],
+      "cwd": "${workspaceFolder}",
+      "env": {},
+      "permissions": {},
+      "disabled": false
+    }
+  }
+}
+```
+
+---
+
+## Filesystem MCP 配置
+
+```json
+{
+  "filesystem": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-filesystem@latest"],
+    "cwd": "${workspaceFolder}",
+    "permissions": {
+      "read": ["./src", "./docs", "./tests"],
+      "write": ["./src"],
+      "deny": ["./.env", "./config/secrets", "./node_modules"]
+    }
+  }
+}
+```
+
+**权限说明**：
+- `read`：允许读取的目录
+- `write`：允许写入的目录
+- `deny`：禁止访问的目录（优先级最高）
+
+---
+
+## Memory Bank MCP 配置
+
+```json
+{
+  "memory-bank": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-memory-bank@latest"],
+    "cwd": "${workspaceFolder}",
+    "config": {
+      "autoUpdate": true,
+      "backupEnabled": true,
+      "backupInterval": "24h",
+      "backupLocation": "./.backups/memory-bank",
+      "files": {
+        "product-requirements.md": { "autoUpdate": true },
+        "architecture.md": { "autoUpdate": true },
+        "progress.md": { "autoUpdate": true },
+        "decisions.md": { "autoUpdate": true },
+        "learnings.md": { "autoUpdate": true }
+      }
+    }
+  }
+}
+```
+
+**配置说明**：
+- `autoUpdate`：AI 完成任务后自动更新 Memory Bank
+- `backupEnabled`：启用自动备份
+- `backupInterval`：备份间隔（支持 `h`、`d`、`w`）
+
+---
+
+## GitHub MCP 配置
+
+```json
+{
+  "github": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-github@latest"],
+    "env": {
+      "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+    },
+    "permissions": {
+      "repos": ["read"],
+      "pullRequests": ["read", "write"],
+      "issues": ["read", "write"],
+      "actions": ["read"]
+    }
+  }
+}
+```
+
+**权限说明**：
+- `repos`：仓库访问权限
+- `pullRequests`：PR 读写权限
+- `issues`：Issue 读写权限
+- `actions`：GitHub Actions 只读
+
+---
+
+## Agentic MCP 配置（2025-11 规范）
+
+```json
+{
+  "agentic": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-agentic@latest"],
+    "cwd": "${workspaceFolder}",
+    "config": {
+      "maxSubAgents": 5,
+      "timeout": 3600,
+      "defaultModel": "claude-opus-4-5",
+      "models": {
+        "architecture": "claude-opus-4-5",
+        "implementation": "gpt-5.3-codex",
+        "testing": "gpt-5.3-codex",
+        "review": "claude-opus-4-5",
+        "security": "claude-code-security",
+        "documentation": "claude-sonnet-4-5"
+      },
+      "coordination": {
+        "confirmAtEachStage": true,
+        "shareContext": true,
+        "logToMemoryBank": true
+      },
+      "communication": {
+        "protocol": "mcp-v2025-11",
+        "streaming": true,
+        "logging": true
+      }
+    }
+  }
+}
+```
+
+**配置说明**：
+- `maxSubAgents`：最大子代理数量（推荐 3-5）
+- `timeout`：子代理超时时间（秒）
+- `models`：不同任务类型的模型分配
+- `coordination.confirmAtEachStage`：每个阶段确认后继续
+- `coordination.shareContext`：子代理间共享上下文
+
+---
+
+## 权限控制最佳实践
+
+### 最小权限原则
+
+```json
+{
+  "permissions": {
+    "read": ["./src"],
+    "write": [],
+    "deny": ["./.env", "./config", "./secrets"]
+  }
+}
+```
+
+### 按环境区分
+
+```json
+{
+  "permissions": {
+    "development": {
+      "read": ["./src", "./docs", "./config"],
+      "write": ["./src", "./config"]
+    },
+    "production": {
+      "read": ["./src", "./docs"],
+      "write": [],
+      "deny": ["./config", "./secrets"]
+    }
+  }
+}
+```
+
+---
+
+## 审计日志配置
+
+```json
+{
+  "globalSettings": {
+    "logLevel": "info",
+    "auditLog": {
+      "enabled": true,
+      "path": "./logs/mcp-audit.log",
+      "maxSize": "10MB",
+      "retention": "30d",
+      "events": ["tool_call", "file_access", "error"]
+    }
+  }
+}
+```
+
+---
+
+## 环境变量管理
+
+```bash
+# .env（不提交到版本控制）
+GITHUB_TOKEN=ghp_xxxx
+DATABASE_URL=postgresql://user:pass@host:5432/db
+OPENAI_API_KEY=sk-xxxx
+ANTHROPIC_API_KEY=sk-ant-xxxx
+```
+
+```json
+// mcp.json 中使用环境变量
+{
+  "env": {
+    "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+    "DATABASE_URL": "${DATABASE_URL}"
+  }
+}
+```
+
+---
+
+## 常见问题排查
+
+### 服务器启动失败
+
+```bash
+# 检查 Node.js 版本（需要 ≥ 18）
+node --version
+
+# 检查 npx 是否可用
+npx --version
+
+# 手动测试服务器
+npx -y @modelcontextprotocol/server-filesystem@latest --help
+```
+
+### 权限问题
+
+```bash
+# 检查文件权限
+ls -la ./src
+
+# 检查 MCP 配置
+cat mcp.json | jq '.mcpServers[].permissions'
+```
+
+### 连接超时
+
+```json
+// 增加超时时间
+{
+  "config": {
+    "timeout": 60000,
+    "retryAttempts": 3,
+    "retryDelay": 1000
+  }
+}
+```
+
+---
+
+## Checklist
+
+- [ ] MCP 服务器版本最新
+- [ ] 权限配置遵循最小权限原则
+- [ ] 敏感配置使用环境变量
+- [ ] 审计日志已启用
+- [ ] 备份配置正确
+- [ ] 超时配置合理
+- [ ] 测试连接成功

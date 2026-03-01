@@ -1,0 +1,284 @@
+# 测试规则（2026 年版）
+
+> 补充人：墨铃 (Mori)  
+> 补充日期：2026-02-28  
+> 参考章节：第八章
+
+---
+
+## 单元测试
+
+- 每个函数/模块必须有单元测试
+- 覆盖率目标：≥ 80%（核心模块 ≥ 90%）
+- 测试命名：`should [预期行为] when [条件]`
+- 使用 Arrange-Act-Assert (AAA) 模式
+
+```typescript
+// ✅ 正确：AAA 模式
+describe("UserService", () => {
+  describe("createUser", () => {
+    it("should throw ValidationError when email is invalid", async () => {
+      // Arrange
+      const invalidInput = { email: "not-an-email", password: "validPassword123!" };
+      
+      // Act & Assert
+      await expect(UserService.createUser(invalidInput))
+        .rejects.toThrow(ValidationError);
+    });
+    
+    it("should return user with hashed password when input is valid", async () => {
+      // Arrange
+      const validInput = { email: "test@example.com", password: "validPassword123!" };
+      
+      // Act
+      const user = await UserService.createUser(validInput);
+      
+      // Assert
+      expect(user.email).toBe(validInput.email);
+      expect(user.passwordHash).not.toBe(validInput.password);
+      expect(bcrypt.compareSync(validInput.password, user.passwordHash)).toBe(true);
+    });
+  });
+});
+```
+
+---
+
+## 集成测试
+
+- 关键业务流程必须有集成测试
+- 使用真实数据库（测试环境）
+- 测试数据独立，不互相依赖
+- 每个测试前后清理数据
+
+```typescript
+// ✅ 正确：集成测试示例
+describe("POST /api/orders", () => {
+  let db: Database;
+  let auth: AuthHelper;
+  
+  beforeAll(async () => {
+    db = await createTestDatabase();
+    auth = new AuthHelper(db);
+  });
+  
+  afterAll(async () => {
+    await db.close();
+  });
+  
+  beforeEach(async () => {
+    await db.truncate(["users", "orders", "products"]);
+  });
+  
+  it("should create order and reduce inventory", async () => {
+    // 准备测试数据
+    const user = await auth.createUser({ email: "buyer@example.com" });
+    const product = await db.insert("products", { name: "Widget", stock: 100, price: 9.99 });
+    
+    // 执行请求
+    const response = await request(app)
+      .post("/api/orders")
+      .set("Authorization", `Bearer ${user.token}`)
+      .send({ productId: product.id, quantity: 5 });
+    
+    // 验证响应
+    expect(response.status).toBe(201);
+    expect(response.body.order.total).toBe(49.95);
+    
+    // 验证数据库状态
+    const updatedProduct = await db.findById("products", product.id);
+    expect(updatedProduct.stock).toBe(95);
+  });
+});
+```
+
+---
+
+## E2E 测试
+
+- 核心用户流程必须有 E2E 测试
+- 使用 Playwright
+- 测试环境隔离
+- 模拟真实用户行为
+
+```typescript
+// ✅ 正确：Playwright E2E 测试
+import { test, expect } from "@playwright/test";
+
+test.describe("Checkout Flow", () => {
+  test("should complete purchase successfully", async ({ page }) => {
+    // 登录
+    await page.goto("/login");
+    await page.fill("[name=email]", "user@example.com");
+    await page.fill("[name=password]", "password123");
+    await page.click("button[type=submit]");
+    await expect(page).toHaveURL("/dashboard");
+    
+    // 添加商品到购物车
+    await page.click("[data-testid=product-123]");
+    await page.click("[data-testid=add-to-cart]");
+    await expect(page.locator("[data-testid=cart-count]")).toHaveText("1");
+    
+    // 结账
+    await page.click("[data-testid=checkout]");
+    await page.fill("[name=cardNumber]", "4242424242424242");
+    await page.fill("[name=cardExpiry]", "12/28");
+    await page.fill("[name=cardCvc]", "123");
+    await page.click("[data-testid=place-order]");
+    
+    // 验证订单成功
+    await expect(page.locator("[data-testid=order-success]")).toBeVisible();
+  });
+});
+```
+
+---
+
+## 安全测试（2026 新增）
+
+- 所有认证接口必须有安全测试
+- 所有输入验证必须有边界测试
+- 使用 OWASP 测试指南
+
+```typescript
+// ✅ 正确：安全测试示例
+describe("Security Tests", () => {
+  describe("Authentication", () => {
+    it("should rate limit after 5 failed attempts", async () => {
+      const credentials = { email: "test@example.com", password: "wrong" };
+      
+      // 尝试 5 次失败登录
+      for (let i = 0; i < 5; i++) {
+        await request(app)
+          .post("/api/auth/login")
+          .send(credentials)
+          .expect(401);
+      }
+      
+      // 第 6 次应该被限流
+      const response = await request(app)
+        .post("/api/auth/login")
+        .send(credentials)
+        .expect(429);
+      
+      expect(response.body.error).toContain("too many attempts");
+    });
+    
+    it("should reject SQL injection in login", async () => {
+      const maliciousInput = {
+        email: "admin@example.com' OR '1'='1",
+        password: "anything"
+      };
+      
+      await request(app)
+        .post("/api/auth/login")
+        .send(maliciousInput)
+        .expect(401);
+    });
+  });
+  
+  describe("Input Validation", () => {
+    it("should reject XSS payloads", async () => {
+      const xssPayloads = [
+        "<script>alert('xss')</script>",
+        "javascript:alert('xss')",
+        "<img src=x onerror=alert('xss')>",
+      ];
+      
+      for (const payload of xssPayloads) {
+        const response = await request(app)
+          .post("/api/comments")
+          .set("Authorization", `Bearer ${validToken}`)
+          .send({ content: payload });
+        
+        expect(response.body.content).not.toContain("<script>");
+        expect(response.body.content).not.toContain("javascript:");
+      }
+    });
+  });
+});
+```
+
+---
+
+## AI 安全扫描测试（2026 新增）
+
+- 每次代码变更后运行安全扫描
+- 生成安全测试用例
+- 验证修复效果
+
+```bash
+# 运行 AI 安全扫描测试
+npm run test:security
+
+# 生成安全测试报告
+npm run test:security:report
+```
+
+```typescript
+// AI 安全扫描测试配置
+// security-test.config.ts
+export default {
+  scanOnTest: true,
+  severity: ["critical", "high"],
+  generateTestCases: true,
+  reportPath: "./reports/security-tests.md",
+  
+  // 自动生成测试用例的漏洞类型
+  testCaseTypes: [
+    "sql-injection",
+    "xss",
+    "command-injection",
+    "path-traversal",
+    "ssrf",
+    "auth-bypass",
+  ],
+};
+```
+
+---
+
+## 测试覆盖率要求
+
+| 模块类型 | 最低覆盖率 | 推荐覆盖率 |
+|----------|------------|------------|
+| 核心业务逻辑 | 90% | 95% |
+| 认证授权 | 95% | 100% |
+| API 端点 | 80% | 90% |
+| 工具函数 | 70% | 80% |
+| UI 组件 | 60% | 70% |
+
+---
+
+## 测试命令
+
+```bash
+# 运行所有测试
+npm test
+
+# 运行特定类型测试
+npm run test:unit
+npm run test:integration
+npm run test:e2e
+npm run test:security
+
+# 生成覆盖率报告
+npm run test:coverage
+
+# 监视模式
+npm run test:watch
+```
+
+---
+
+## Checklist
+
+- [ ] 单元测试覆盖率 ≥ 80%
+- [ ] 集成测试覆盖关键流程
+- [ ] E2E 测试覆盖核心用户场景
+- [ ] 安全测试覆盖认证/授权
+- [ ] 边界条件测试完整
+- [ ] 异常情况测试完整
+- [ ] AI 安全扫描通过
+- [ ] 测试数据隔离
+- [ ] 测试可重复执行
