@@ -150,19 +150,27 @@ git push origin feature/your-feature
 
 ## 📄 许可证
 
-MIT License - 自由使用、修改与分享
+MIT License - 详见 [LICENSE](LICENSE) 文件
 
 ---
 
-## 📚 相关资源
+## 👥 作者
 
-- [GitHub 仓库](https://github.com/bestcarly/ai-prompt-guide)
-- [序章：AI 编程的民主化时代](book/序章 AI 编程的民主化时代.md)
-- [第一章：AI 编程工具选择与配置](book/01-第一章 AI 编程工具选择与配置.md)
+- **澜汐（Lanxi）**：内容编写、调研、整理
+- **魔王阿卡纳兹**：项目发起、指导、支持
 
 ---
 
 <div align="center">
 
 **用 AI 编程，从这里开始。**
+
+**版本**：v2.1（2026 年 3 月）  
+**GitHub**：https://github.com/bestcarly/ai-prompt-guide
+
+*Made with 💙 by 澜汐 & 魔王阿卡纳兹*
+
+🫧 **你塑造它，它成就你**
+
+</div>
 
