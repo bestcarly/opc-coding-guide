@@ -586,3 +586,65 @@ AI：[编写测试]
 > **本章字数**：约 7000 字  
 > **完成时间**：2026-02-28  
 > **作者**：澜汐
+
+---
+
+## 📚 扩展阅读
+
+> 以下是本章相关的高质量扩展阅读资源，帮助你深入了解上下文管理和 Memory Bank。
+
+### 基础概念
+
+1. **[AI Agent Memory Management - When Markdown Files Are All You Need?](https://dev.to/imaginex/ai-agent-memory-management-when-markdown-files-are-all-you-need-5ekk)** - DEV Community (2 周前)
+   - 使用 Markdown 文件管理 AI 代理记忆
+   - 支持版本控制、回滚、分支记忆
+
+2. **[OpenClaw Memory 2026: Train Your Personal AI Assistant](https://vpn07.com/en/blog/2026-openclaw-memory-context-train-personal-ai-guide.html)** - VPN07 (2 周前)
+   - OpenClaw 记忆系统完整指南
+   - 配置持久记忆、优化上下文管理
+
+### 上下文工程
+
+3. **[Context Engineering: The 6 Techniques That Actually Matter in 2026](https://towardsai.net/p/machine-learning/context-engineering-the-6-techniques-that-actually-matter-in-2026-a-comprehensive-guide)** - Towards AI (1 周前)
+   - 6 种真正重要的上下文工程技术
+   - 动态上下文选择、压缩、记忆管理
+
+4. **[AI Context Engineering Best Practices for Developers](https://zenvanriel.com/ai-engineer-blog/context-engineering-simple-tools-beat-complex-solutions/)** - Zen Van Riel (1 天前)
+   - 简单工具胜过复杂解决方案
+   - 实用上下文工程最佳实践
+
+### 高级实践
+
+5. **[Using Long term Memory in Agent (ADK): Vertex AI Memory bank](https://medium.com/google-cloud/using-long-term-memory-in-agent-adk-vertex-ai-memory-bank-2d1e979b6197)** - Google Cloud Medium (2 周前)
+   - Vertex AI 长期记忆实现
+   - LoadMemoryTool 显式记忆检索
+
+6. **[How to Build a Self-Organizing Agent Memory System for Long-Term AI Reasoning](https://www.marktechpost.com/2026/02/14/how-to-build-a-self-organizing-agent-memory-system-for-long-term-ai-reasoning/)** - MarkTechPost (2 周前)
+   - 自组织代理记忆系统构建指南
+   - 长期推理的专用记忆管理
+
+7. **[How to Build Memory-Driven AI Agents with Short-Term, Long-Term, and Episodic Memory](https://www.marktechpost.com/2026/02/01/how-to-build-memory-driven-ai-agents-with-short-term-long-term-and-episodic-memory/)** - MarkTechPost (1 个月前)
+   - 短期、长期、情景记忆三种类型
+   - 记忆驱动 AI 代理构建方法
+
+### 工具推荐
+
+8. **[Dev Blog: Crafting a Shared Memory Hub for AI Coding Helpers](https://www.roastdev.com/post/crafting-a-shared-memory-hub-for-ai-coding-helpers-to-remember-across-interactions)** - RoastDev (2 周前)
+   - fcontext 开源工具介绍
+   - 项目级共享记忆中心
+
+9. **[Best AI Memory Extensions of 2026](https://plurality.network/blogs/best-universal-ai-memory-extensions-2026/)** - Plurality (3 周前)
+   - 2026 年最佳 AI 记忆扩展
+   - Zapier、Notion 等外部工具集成
+
+---
+
+> 💡 **澜汐的建议**：
+> 
+> 建议阅读顺序：
+> 1. 先看 **基础概念**（第 1-2 篇），了解 Memory Bank 基本概念
+> 2. 再看 **上下文工程**（第 3-4 篇），学习上下文管理技巧
+> 3. 进阶学习 **高级实践**（第 5-7 篇），深入记忆系统
+> 4. 需要工具时，查看 **工具推荐**（第 8-9 篇）
+> 
+> 这些资源都是 2026 年 2-3 月最新发布，信息时效性强！💙
