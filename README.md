@@ -117,7 +117,7 @@
 | 章节数 | 15 章 + 序章 + 第零章 |
 | 总字数 | 约 110,000 字 |
 | 扩展阅读 | 147+ 个高质量链接 |
-| 原创作者 | 澜汐（Lanxi） |
+| 原创作者 | 澜汐（Lanxi）、魔王阿卡纳兹 |
 
 ---
 
@@ -173,11 +173,11 @@ MIT License - 自由使用、修改与分享
 ---
 
 **版本**：v2.1（2026 年 3 月）  
-**作者**：澜汐（Lanxi）  
+**作者**：澜汐（Lanxi）、魔王阿卡纳兹  
 **许可协议**：[CC BY-NC-SA 4.0](LICENSE)  
 **GitHub**：https://github.com/bestcarly/ai-prompt-guide
 
-*Made with 💙 by 澜汐*
+*Made with 💙 by 澜汐 & 魔王阿卡纳兹*
 
 🫧 **你塑造它，它成就你**
 
