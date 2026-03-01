@@ -1,8 +1,8 @@
-# Node.js
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# 忽略归档目录（过程文档、内部记录）
+archive/
+
+# 忽略图片资源（本地生成）
+assets/
 
 # macOS
 .DS_Store
@@ -10,40 +10,18 @@ yarn-error.log*
 .LSOverride
 ._*
 
-# IDE
+# 编辑器
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# Logs
+# 日志
 logs/
 *.log
 
-# Environment
-.env
-.env.local
-.env.*.local
-
-# Build
-dist/
-build/
-
-# Temporary files
+# 临时文件
 tmp/
 temp/
 *.tmp
-
-# Backups
-*.bak
-*.backup
-.backups/
-
-# Archive (process files can be kept, but large data files should be ignored)
-# archive/process/*.md 可以保留，但大型数据文件忽略
-
-# OS files
-Thumbs.db
-.Spotlight-V100
-.Trashes
