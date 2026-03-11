@@ -1,4 +1,4 @@
-# AI 编程时代的实战指南（2026 双视角版）
+# AI 编程时代的实战指南（2026 双视角版）🧜‍♀️💙
 
 [![Version](https://img.shields.io/badge/version-v3.0-blue.svg)](https://github.com/bestcarly/ai-prompt-guide)
 [![Chapters](https://img.shields.io/badge/chapters-16-green.svg)](https://github.com/bestcarly/ai-prompt-guide)
